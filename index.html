@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2563eb">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+    <meta name="apple-mobile-web-app-title"
+          content="پەیمانگا">
+
+    <title>پەیمانگا</title>
+
+    <link rel="manifest"
+          href="manifest.json">
+
+    <link rel="stylesheet"
+          href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage" class="loginPage">
+
+    <div class="loginBox">
+
+        <div class="logo">🎓</div>
+
+        <h1>سیستەمی پەیمانگا</h1>
+
+        <p>چوونەژوورەوە</p>
+
+        <input
+            id="username"
+            type="text"
+            placeholder="ناوی بەکارهێنەر">
+
+        <input
+            id="password"
+            type="password"
+            placeholder="وشەی نهێنی">
+
+        <button onclick="login()">
+            چوونەژوورەوە
+        </button>
+
+        <div id="loginError"></div>
+
+    </div>
+
+</div>
+
+
+<!-- APP -->
+
+<div id="app" class="hidden">
+
+    <header>
+
+        <div>
+            <h2>🎓 پەیمانگا</h2>
+            <small id="welcome"></small>
+        </div>
+
+        <button
+            class="logout"
+            onclick="logout()">
+            دەرچوون
+        </button>
+
+    </header>
+
+
+    <!-- STUDENT -->
+
+    <main id="studentPage">
+
+        <div class="welcomeCard">
+
+            <h1>بەخێربێیت 👋</h1>
+
+            <p id="studentStage"></p>
+
+        </div>
+
+
+        <button
+            class="notificationButton"
+            onclick="enableNotifications()">
+
+            🔔 چالاککردنی ئاگاداری
+
+        </button>
+
+
+        <h2>📚 وانەکانم</h2>
+
+        <div id="studentLessons"
+             class="lessonGrid">
+        </div>
+
+    </main>
+
+
+    <!-- ADMIN -->
+
+    <main id="adminPage" class="hidden">
+
+        <h1>⚙️ بەڕێوەبەر</h1>
+
+        <div class="menu">
+
+            <button onclick="showSection('lessons')">
+                📚 وانەکان
+            </button>
+
+            <button onclick="showSection('students')">
+                👨‍🎓 قوتابیان
+            </button>
+
+        </div>
+
+
+        <!-- LESSONS -->
+
+        <section id="lessonsSection">
+
+            <div class="box">
+
+                <h2>➕ زیادکردنی وانە</h2>
+
+                <input
+                    id="lessonName"
+                    placeholder="ناوی وانە">
+
+                <input
+                    id="teacherName"
+                    placeholder="ناوی مامۆستا">
+
+                <select id="lessonStage">
+
+                    <option value="1">
+                        قۆناغی یەکەم
+                    </option>
+
+                    <option value="2">
+                        قۆناغی دووەم
+                    </option>
+
+                    <option value="3">
+                        قۆناغی سێیەم
+                    </option>
+
+                    <option value="4">
+                        قۆناغی چوارەم
+                    </option>
+
+                    <option value="5">
+                        قۆناغی پێنجەم
+                    </option>
+
+                </select>
+
+                <select id="lessonDay">
+
+                    <option>شەممە</option>
+                    <option>یەکشەممە</option>
+                    <option>دووشەممە</option>
+                    <option>سێشەممە</option>
+                    <option>چوارشەممە</option>
+                    <option>پێنجشەممە</option>
+                    <option>هەینی</option>
+
+                </select>
+
+                <input
+                    id="lessonTime"
+                    type="time">
+
+                <button onclick="addLesson()">
+                    زیادکردن
+                </button>
+
+            </div>
+
+
+            <h2>📚 هەموو وانەکان</h2>
+
+            <div id="adminLessons"></div>
+
+        </section>
+
+
+        <!-- STUDENTS -->
+
+        <section id="studentsSection"
+                 class="hidden">
+
+            <div class="box">
+
+                <h2>➕ زیادکردنی قوتابی</h2>
+
+                <input
+                    id="studentName"
+                    placeholder="ناوی قوتابی">
+
+                <input
+                    id="studentUsername"
+                    placeholder="Username">
+
+                <input
+                    id="studentPassword"
+                    placeholder="Password">
+
+                <select id="studentStage">
+
+                    <option value="1">
+                        قۆناغی یەکەم
+                    </option>
+
+                    <option value="2">
+                        قۆناغی دووەم
+                    </option>
+
+                    <option value="3">
+                        قۆناغی سێیەم
+                    </option>
+
+                    <option value="4">
+                        قۆناغی چوارەم
+                    </option>
+
+                    <option value="5">
+                        قۆناغی پێنجەم
+                    </option>
+
+                </select>
+
+                <button onclick="addStudent()">
+                    زیادکردن
+                </button>
+
+            </div>
+
+
+            <h2>👨‍🎓 قوتابیان</h2>
+
+            <div id="adminStudents"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
