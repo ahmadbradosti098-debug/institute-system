@@ -1,0 +1,8 @@
+{
+  "name": "سیستەمی پەیمانگا",
+  "short_name": "پەیمانگا",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#2563eb"
+}
